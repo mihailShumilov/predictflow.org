@@ -1,0 +1,16 @@
+{
+  "name": "PredictFlow",
+  "short_name": "PredictFlow",
+  "description": "Conditional trading terminal for prediction markets on Solana — limit orders, stop-loss, take-profit, DCA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080c16",
+  "theme_color": "#080c16",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

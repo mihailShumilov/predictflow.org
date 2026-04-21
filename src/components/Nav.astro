@@ -1,0 +1,62 @@
+---
+import Logo from './Logo.astro'
+import Icon from './Icon.astro'
+import { NAV_LINKS, SITE } from '~/data/site'
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
+---
+
+<header class="sticky top-0 z-40 border-b border-terminal-border/60 bg-terminal-bg/80 backdrop-blur-lg">
+  <div class="container-wide flex h-16 items-center justify-between gap-6">
+    <a href="/" class="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal-cyan rounded-md" aria-label={`${SITE.name} home`}>
+      <Logo />
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+      {NAV_LINKS.map((link) => {
+        const active = pathname === link.href
+        return (
+          <a
+            href={link.href}
+            class={`rounded-md px-3 py-2 font-mono text-sm transition ${
+              active ? 'text-terminal-cyan' : 'text-terminal-muted hover:text-white'
+            }`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        )
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={SITE.appRepoUrl} class="hidden sm:inline-flex btn-ghost" rel="noopener" target="_blank" aria-label="View source on GitHub">
+        <Icon name="github" size={16} />
+        <span class="hidden lg:inline">Source</span>
+      </a>
+      <a href={SITE.appUrl} class="btn-primary" rel="noopener">
+        Launch app
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+
+  <nav class="md:hidden border-t border-terminal-border/60 overflow-x-auto" aria-label="Primary mobile">
+    <div class="container-wide flex gap-1 py-2">
+      {NAV_LINKS.map((link) => {
+        const active = pathname === link.href
+        return (
+          <a
+            href={link.href}
+            class={`shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition ${
+              active ? 'bg-terminal-highlight text-terminal-cyan' : 'text-terminal-muted hover:text-white'
+            }`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        )
+      })}
+    </div>
+  </nav>
+</header>

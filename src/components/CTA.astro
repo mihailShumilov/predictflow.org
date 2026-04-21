@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro'
+import { SITE } from '~/data/site'
+
+type Props = { title?: string; subtitle?: string }
+const {
+  title = 'Ready to trade prediction markets like a pro?',
+  subtitle = 'Connect a Solana wallet, pick a market, and place your first conditional order in under a minute.',
+} = Astro.props as Props
+---
+
+<section class="container-wide my-24">
+  <div class="relative overflow-hidden rounded-2xl border border-terminal-border bg-terminal-surface/80 p-10 text-center md:p-16">
+    <div class="pointer-events-none absolute inset-0 opacity-30 grid-bg" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-48 w-[80%] -translate-x-1/2 rounded-full bg-terminal-accent/30 blur-3xl" aria-hidden="true"></div>
+    <div class="relative">
+      <h2 class="font-sans text-3xl font-bold text-white md:text-4xl">{title}</h2>
+      <p class="mx-auto mt-4 max-w-xl text-terminal-muted md:text-lg">{subtitle}</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href={SITE.appUrl} class="btn-primary" rel="noopener">
+          Launch terminal
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href="/how-it-works" class="btn-ghost">How it works</a>
+      </div>
+    </div>
+  </div>
+</section>

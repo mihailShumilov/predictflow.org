@@ -1,0 +1,12 @@
+# Cloudflare Pages redirects for predictflow.org.
+# Static assets and /sitemap-*.xml files take precedence automatically.
+# Custom 404 page is served for any unmatched route.
+
+# App subdomain is served from a different Pages project (app.predictflow.org);
+# this redirect catches accidental "/app" links back to the marketing site.
+/app                      https://app.predictflow.org           301
+/app/*                    https://app.predictflow.org/:splat    301
+
+# Friendly aliases.
+/launch                   https://app.predictflow.org           301
+/docs                     https://app.predictflow.org#docs      301

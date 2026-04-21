@@ -1,0 +1,106 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import FeatureCard from '~/components/FeatureCard.astro'
+import CTA from '~/components/CTA.astro'
+import Icon from '~/components/Icon.astro'
+import { FEATURES } from '~/data/features'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'PredictFlow features',
+  itemListElement: FEATURES.map((f, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: f.title,
+    description: f.summary,
+  })),
+}
+---
+
+<BaseLayout
+  title="Features"
+  description="Every PredictFlow feature in detail: market orders, limit orders, stop-loss, take-profit, DCA, non-custodial wallet integration, portfolio, and the four-gate signing pipeline."
+  jsonLd={jsonLd}
+>
+  <section class="container-wide pt-16 md:pt-24">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">Features</p>
+      <h1 class="mt-3 font-sans text-4xl font-bold text-white md:text-5xl">Every order type prediction markets should have had from day one.</h1>
+      <p class="mt-5 text-terminal-muted md:text-lg">
+        PredictFlow delivers the trading primitives that venues like Kalshi and Polymarket don't
+        ship natively — without ever taking custody of your funds or asking you to move liquidity
+        off-chain.
+      </p>
+    </div>
+
+    <nav class="mt-10 flex flex-wrap justify-center gap-2 text-xs font-mono" aria-label="Jump to feature">
+      {FEATURES.map((f) => (
+        <a
+          href={`#${f.slug}`}
+          class="rounded-full border border-terminal-border bg-terminal-surface/60 px-3 py-1.5 text-terminal-muted transition hover:border-terminal-cyan/40 hover:text-terminal-cyan"
+        >
+          {f.title}
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  <section class="container-wide mt-16">
+    <div class="grid gap-6 md:grid-cols-2">
+      {FEATURES.map((f) => (
+        <div id={f.slug} class="scroll-mt-24">
+          <FeatureCard feature={f} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-wide mt-24">
+    <div class="card">
+      <div class="flex items-start gap-4">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-terminal-green/15 text-terminal-green">
+          <Icon name="check" />
+        </div>
+        <div>
+          <h2 class="font-sans text-xl font-semibold text-white">Feature matrix at a glance</h2>
+          <p class="mt-1 text-sm text-terminal-muted">Compared against native prediction-market UIs.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="text-xs uppercase tracking-wider text-terminal-muted font-mono">
+            <tr>
+              <th class="px-4 py-3 border-b border-terminal-border">Capability</th>
+              <th class="px-4 py-3 border-b border-terminal-border">PredictFlow</th>
+              <th class="px-4 py-3 border-b border-terminal-border">Typical PM UI</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono text-sm">
+            {[
+              ['Market orders', '✓', '✓'],
+              ['Limit orders', '✓', 'Partial'],
+              ['Stop-loss', '✓', '✗'],
+              ['Take-profit', '✓', '✗'],
+              ['DCA strategies', '✓', '✗'],
+              ['Non-custodial wallet', '✓', 'Partial'],
+              ['Program-whitelisted tx signing', '✓', '✗'],
+              ['RPC preflight simulation', '✓', '✗'],
+              ['Self-hostable', '✓', '✗'],
+              ['Offline demo mode', '✓', '✗'],
+            ].map(([cap, yes, no]) => (
+              <tr class="border-b border-terminal-border/50">
+                <td class="px-4 py-3 text-terminal-text">{cap}</td>
+                <td class={`px-4 py-3 ${yes === '✓' ? 'text-terminal-green' : 'text-terminal-muted'}`}>{yes}</td>
+                <td class={`px-4 py-3 ${no === '✓' ? 'text-terminal-green' : no === '✗' ? 'text-terminal-red' : 'text-terminal-yellow'}`}>{no}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Every feature, zero trust assumed." subtitle="All of it works against real DFlow liquidity on Solana mainnet. No backend to trust — the code runs in your browser." />
+</BaseLayout>

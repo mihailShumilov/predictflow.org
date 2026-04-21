@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro'
+import { SITE } from '~/data/site'
+---
+
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 grid-bg opacity-50" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 bg-gradient-radial" aria-hidden="true"></div>
+
+  <div class="container-wide relative py-20 md:py-28">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="pill mb-6">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-terminal-green animate-pulse"></span>
+        Live on Solana · non-custodial · open source
+      </span>
+
+      <h1 class="font-sans text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl">
+        Prediction markets,
+        <span class="bg-gradient-to-r from-terminal-accent to-terminal-cyan bg-clip-text text-transparent">
+          finally with real order types.
+        </span>
+      </h1>
+
+      <p class="mt-6 text-lg text-terminal-muted md:text-xl leading-relaxed">
+        PredictFlow is a conditional trading terminal for Solana prediction markets.
+        Set <strong class="text-white">limit orders</strong>, <strong class="text-white">stop-loss</strong>,
+        <strong class="text-white">take-profit</strong>, and <strong class="text-white">DCA strategies</strong>
+        on Kalshi-style event markets — routed through DFlow, signed by your own wallet.
+      </p>
+
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href={SITE.appUrl} class="btn-primary w-full sm:w-auto" rel="noopener">
+          Launch terminal
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href="/features" class="btn-ghost w-full sm:w-auto">
+          See every feature
+        </a>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs text-terminal-muted">
+        <span class="inline-flex items-center gap-2"><Icon name="lock" size={14} class="text-terminal-green" /> Your keys, your signs</span>
+        <span class="inline-flex items-center gap-2"><Icon name="bolt" size={14} class="text-terminal-cyan" /> ~400ms Solana settlement</span>
+        <span class="inline-flex items-center gap-2"><Icon name="shield" size={14} class="text-terminal-accent" /> Program-whitelisted tx signing</span>
+      </div>
+    </div>
+
+    <div class="relative mx-auto mt-16 max-w-4xl">
+      <div class="rounded-xl border border-terminal-border bg-terminal-surface/60 p-1 shadow-[0_30px_80px_-20px_rgba(6,182,212,0.25)]">
+        <div class="flex items-center gap-1.5 border-b border-terminal-border/60 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-terminal-red/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-terminal-yellow/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-terminal-green/70"></span>
+          <span class="ml-3 font-mono text-[11px] text-terminal-muted">predictflow · terminal</span>
+        </div>
+        <div class="grid gap-0 md:grid-cols-3 font-mono text-xs">
+          <div class="border-b md:border-b-0 md:border-r border-terminal-border/60 p-5">
+            <div class="text-terminal-muted">Will BTC close above $120k?</div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl text-white">62¢</span>
+              <span class="text-terminal-green">+3.1%</span>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button disabled class="rounded border border-terminal-green/40 bg-terminal-green/10 py-1.5 text-terminal-green cursor-default">BUY YES</button>
+              <button disabled class="rounded border border-terminal-red/40 bg-terminal-red/10 py-1.5 text-terminal-red cursor-default">BUY NO</button>
+            </div>
+          </div>
+          <div class="border-b md:border-b-0 md:border-r border-terminal-border/60 p-5">
+            <div class="text-terminal-muted">Order type</div>
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[10px]">
+              <span class="rounded border border-terminal-border px-2 py-0.5">MARKET</span>
+              <span class="rounded border border-terminal-cyan bg-terminal-cyan/10 px-2 py-0.5 text-terminal-cyan">LIMIT</span>
+              <span class="rounded border border-terminal-border px-2 py-0.5">STOP</span>
+              <span class="rounded border border-terminal-border px-2 py-0.5">TAKE</span>
+              <span class="rounded border border-terminal-border px-2 py-0.5">DCA</span>
+            </div>
+            <div class="mt-4 space-y-1.5 text-[11px]">
+              <div class="flex justify-between"><span class="text-terminal-muted">Trigger</span><span>≥ 65¢</span></div>
+              <div class="flex justify-between"><span class="text-terminal-muted">Amount</span><span>50.00 USDC</span></div>
+              <div class="flex justify-between"><span class="text-terminal-muted">Poll</span><span>5s</span></div>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="text-terminal-muted">Signing pipeline</div>
+            <ul class="mt-3 space-y-1.5 text-[11px] text-terminal-text/90">
+              <li class="flex items-center gap-2"><span class="text-terminal-green">✓</span> DFlow /quote</li>
+              <li class="flex items-center gap-2"><span class="text-terminal-green">✓</span> Decode payload</li>
+              <li class="flex items-center gap-2"><span class="text-terminal-green">✓</span> Program whitelist</li>
+              <li class="flex items-center gap-2"><span class="text-terminal-green">✓</span> RPC simulate</li>
+              <li class="flex items-center gap-2"><span class="text-terminal-cyan">→</span> wallet.sign()</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

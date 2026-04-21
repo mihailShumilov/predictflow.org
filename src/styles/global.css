@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    background: #080c16;
+    color: #e2e8f0;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    min-height: 100vh;
+    background-image: radial-gradient(
+        circle at 20% -10%,
+        rgba(59, 130, 246, 0.12),
+        transparent 55%
+      ),
+      radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.08), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .prose-terminal {
+    @apply max-w-none text-terminal-text/90 leading-relaxed;
+  }
+
+  .prose-terminal p {
+    @apply my-4;
+  }
+
+  .prose-terminal h2 {
+    @apply mt-12 mb-4 font-sans text-2xl font-semibold text-white;
+  }
+
+  .prose-terminal h3 {
+    @apply mt-8 mb-3 font-sans text-xl font-semibold text-white;
+  }
+
+  .prose-terminal ul {
+    @apply my-4 list-disc space-y-2 pl-6;
+  }
+
+  .prose-terminal ol {
+    @apply my-4 list-decimal space-y-2 pl-6;
+  }
+
+  .prose-terminal a {
+    @apply text-terminal-cyan underline decoration-terminal-cyan/40 underline-offset-4 transition hover:decoration-terminal-cyan;
+  }
+
+  .prose-terminal code {
+    @apply rounded bg-terminal-highlight px-1.5 py-0.5 font-mono text-[0.92em] text-terminal-cyan;
+  }
+
+  .prose-terminal strong {
+    @apply text-white;
+  }
+
+  .prose-terminal table {
+    @apply my-6 w-full border-collapse overflow-hidden rounded-lg border border-terminal-border text-left text-sm;
+  }
+
+  .prose-terminal th {
+    @apply border-b border-terminal-border bg-terminal-highlight/40 px-4 py-3 font-mono text-[0.8rem] uppercase tracking-wider text-terminal-muted;
+  }
+
+  .prose-terminal td {
+    @apply border-b border-terminal-border/60 px-4 py-3 align-top;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-gradient-logo px-5 py-3 font-mono text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:shadow-blue-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal-cyan;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg border border-terminal-border bg-terminal-surface/50 px-5 py-3 font-mono text-sm font-semibold text-terminal-text transition hover:border-terminal-cyan/40 hover:bg-terminal-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal-cyan;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-terminal-border bg-terminal-surface/70 px-3 py-1 font-mono text-xs text-terminal-muted;
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(
+        to right,
+        rgba(59, 130, 246, 0.06) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .card {
+    @apply rounded-xl border border-terminal-border bg-terminal-surface/60 p-6 backdrop-blur-sm transition hover:border-terminal-cyan/30;
+  }
+}

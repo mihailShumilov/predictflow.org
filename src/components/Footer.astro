@@ -1,0 +1,66 @@
+---
+import Logo from './Logo.astro'
+import Icon from './Icon.astro'
+import { FOOTER_LINKS, SITE } from '~/data/site'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="mt-24 border-t border-terminal-border/60 bg-terminal-bg/60">
+  <div class="container-wide py-12">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12">
+      <div class="col-span-2 md:col-span-1">
+        <Logo />
+        <p class="mt-4 text-sm text-terminal-muted leading-relaxed max-w-xs">
+          Non-custodial conditional trading for Solana prediction markets.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="mb-4 font-mono text-xs uppercase tracking-wider text-terminal-muted">Product</h3>
+        <ul class="space-y-2 text-sm">
+          {FOOTER_LINKS.product.map((l) => (
+            <li><a href={l.href} class="text-terminal-text hover:text-terminal-cyan transition">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 font-mono text-xs uppercase tracking-wider text-terminal-muted">Legal</h3>
+        <ul class="space-y-2 text-sm">
+          {FOOTER_LINKS.legal.map((l) => (
+            <li><a href={l.href} class="text-terminal-text hover:text-terminal-cyan transition">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 font-mono text-xs uppercase tracking-wider text-terminal-muted">Resources</h3>
+        <ul class="space-y-2 text-sm">
+          {FOOTER_LINKS.resources.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="inline-flex items-center gap-1 text-terminal-text hover:text-terminal-cyan transition"
+                target={l.external ? '_blank' : undefined}
+                rel={l.external ? 'noopener' : undefined}
+              >
+                {l.label}
+                {l.external && <Icon name="external" size={12} class="opacity-60" />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-4 border-t border-terminal-border/60 pt-6 text-xs text-terminal-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} PredictFlow. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-4 font-mono">
+        <a href={`mailto:${SITE.supportEmail}`} class="hover:text-terminal-cyan transition">{SITE.supportEmail}</a>
+        <span class="opacity-40">·</span>
+        <span>Built on Solana · Routed via DFlow</span>
+      </div>
+    </div>
+  </div>
+</footer>

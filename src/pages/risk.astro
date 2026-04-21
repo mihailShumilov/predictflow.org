@@ -1,0 +1,103 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE } from '~/data/site'
+
+const updated = 'April 2026'
+---
+
+<BaseLayout
+  title="Risk Disclosure"
+  description="PredictFlow risk disclosure — trading, technical, counterparty, regulatory, smart-contract, and client-side-execution risks specific to prediction-market trading on Solana."
+>
+  <article class="container-narrow pt-16 md:pt-24 pb-16 prose-terminal">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">Legal</p>
+    <h1 class="mt-3 font-sans text-4xl font-bold text-white md:text-5xl">Risk Disclosure</h1>
+    <p class="text-sm text-terminal-muted font-mono">Last updated: {updated}</p>
+
+    <p>
+      Trading prediction markets is high risk. This disclosure is not exhaustive. You should read
+      and understand all categories below before placing any order.
+    </p>
+
+    <h2>1. Market risk</h2>
+    <p>
+      Prediction-market outcomes are binary or categorical. You can lose your entire stake on any
+      single market — losses are <strong>not</strong> proportional to price movement the way they
+      are on a spot market. Past outcomes do not predict future outcomes.
+    </p>
+
+    <h2>2. Liquidity risk</h2>
+    <p>
+      Some markets have thin orderbooks. Slippage on market orders can be significant and your
+      order may not fill at the expected price. Limit orders may not trigger if the market never
+      reaches your threshold.
+    </p>
+
+    <h2>3. Technical risk</h2>
+    <p>
+      PredictFlow is software. Software can contain bugs, failures, or unanticipated behaviors.
+      Always start with small amounts until you're confident in the tool. Review every
+      transaction in your wallet's signing prompt before approving.
+    </p>
+
+    <h2>4. Client-side execution risk</h2>
+    <p>
+      Conditional orders (limit, stop-loss, take-profit) and DCA strategies run in your browser.
+      If you close the tab, lose internet connectivity, or your device goes to sleep, pending
+      orders will not execute. A persistent banner in the app reminds you of this whenever you
+      have pending work. There is no server-side fallback.
+    </p>
+
+    <h2>5. Counterparty risk</h2>
+    <p>
+      PredictFlow routes orders through DFlow, which in turn routes to the underlying
+      prediction-market venues. If DFlow or any upstream venue is unavailable, misconfigured,
+      compromised, or ceases operation, pending orders may fail to execute and open positions may
+      be difficult to close. PredictFlow has no control over those services.
+    </p>
+
+    <h2>6. Smart-contract risk</h2>
+    <p>
+      Solana programs (smart contracts) can contain vulnerabilities. Even though PredictFlow
+      restricts signed transactions to a program allowlist, the programs in that allowlist are
+      themselves independent software with their own risk profiles. Upgrades or bugs to any
+      program we route through could result in loss of funds.
+    </p>
+
+    <h2>7. Regulatory risk</h2>
+    <p>
+      Prediction-market trading is restricted or prohibited in some jurisdictions. Laws and
+      enforcement can change abruptly. Access to specific markets — particularly Kalshi
+      CFTC-regulated markets — may be removed without notice as regulators update guidance. You
+      are responsible for ensuring your use of PredictFlow is lawful in your jurisdiction.
+    </p>
+
+    <h2>8. Wallet risk</h2>
+    <p>
+      You are solely responsible for the security of your Solana wallet. Loss of your seed phrase
+      or compromise of your device means loss of funds, and PredictFlow cannot recover either.
+      Never share your seed phrase with anyone, including anyone claiming to represent
+      PredictFlow.
+    </p>
+
+    <h2>9. Network risk</h2>
+    <p>
+      Solana can experience congestion or outages. During these events, transactions may fail to
+      confirm, fail to execute at expected prices, or drop entirely. Your RPC provider may
+      rate-limit you under load, causing preflight simulations to fail and blocking order
+      execution.
+    </p>
+
+    <h2>10. No guarantees</h2>
+    <p>
+      Nothing in PredictFlow — including fee estimates, price quotes, triggers, charts, or
+      projected outcomes — is a guarantee. All values are best-effort, reflecting the state of
+      upstream services at the moment they were queried.
+    </p>
+
+    <p class="mt-10 text-sm text-terminal-muted">
+      Questions about risk or responsible trading:
+      <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+    </p>
+  </article>
+</BaseLayout>

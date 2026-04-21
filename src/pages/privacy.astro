@@ -1,0 +1,122 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE } from '~/data/site'
+
+const updated = 'April 2026'
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="PredictFlow privacy policy — what data is collected in the browser, what stays there, what is sent to DFlow and Solana RPC, and how analytics and error-reporting are handled."
+>
+  <article class="container-narrow pt-16 md:pt-24 pb-16 prose-terminal">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">Legal</p>
+    <h1 class="mt-3 font-sans text-4xl font-bold text-white md:text-5xl">Privacy Policy</h1>
+    <p class="text-sm text-terminal-muted font-mono">Last updated: {updated}</p>
+
+    <p>
+      PredictFlow is a client-side application. We collect as little data as technically possible.
+      This policy explains exactly what is collected, stored, and transmitted — and to whom.
+    </p>
+
+    <h2>1. Data we do not collect</h2>
+    <ul>
+      <li>We do not collect your name, email, or postal address.</li>
+      <li>We do not collect your private keys, seed phrases, or wallet credentials.</li>
+      <li>We do not track you across websites.</li>
+      <li>We do not sell or rent any data to any third party, ever.</li>
+    </ul>
+
+    <h2>2. Data processed locally in your browser</h2>
+    <p>
+      The following is stored in your browser's localStorage. It never leaves your device unless
+      you explicitly export it:
+    </p>
+    <ul>
+      <li><strong>Wallet public key</strong> — so the app can reconnect on reload. Never the private key.</li>
+      <li><strong>Filled positions</strong> — market, side, amount, transaction signature, entry price.</li>
+      <li><strong>Conditional orders</strong> — pending, filled, and cancelled limit / stop-loss / take-profit orders.</li>
+      <li><strong>DCA strategies</strong> — schedule, budget, execution history.</li>
+      <li><strong>Markets cache</strong> — a 60-second cache of the DFlow markets list for faster reloads.</li>
+      <li><strong>KYC status</strong> — a boolean indicating whether you completed the Proof verification flow.</li>
+    </ul>
+    <p>
+      Clearing site data in your browser removes all of the above. We have no server-side copy.
+    </p>
+
+    <h2>3. Data transmitted to third-party services</h2>
+    <p>
+      When you use the application, the following requests are made directly from your browser to
+      services we do not control:
+    </p>
+    <ul>
+      <li>
+        <strong>DFlow</strong> — market/event/quote/order API. Sees your wallet public key (to
+        build trade transactions), order amounts, and market selections. Governed by DFlow's own
+        privacy policy at <a href="https://docs.dflow.net" target="_blank" rel="noopener">docs.dflow.net</a>.
+      </li>
+      <li>
+        <strong>Solana RPC provider</strong> — your configured RPC endpoint (Helius, Triton,
+        QuickNode, or public). Sees public-key scans and transaction simulations.
+      </li>
+      <li>
+        <strong>Wallet provider</strong> — Phantom / Solflare / Backpack, in your own browser.
+        Signs transactions locally.
+      </li>
+      <li>
+        <strong>Proof</strong> — only if you initiate KYC verification for CFTC-regulated markets.
+        Governed by Proof's own privacy policy.
+      </li>
+    </ul>
+
+    <h2>4. Analytics</h2>
+    <p>
+      PredictFlow may optionally load a privacy-respecting analytics integration
+      (Plausible / PostHog) when deployed with an analytics provider configured. Where analytics
+      are enabled:
+    </p>
+    <ul>
+      <li>Wallet public keys are <strong>SHA-256-hashed</strong> before being recorded.</li>
+      <li>No IP addresses are stored in long-term analytics storage.</li>
+      <li>No cross-site cookies are set for tracking.</li>
+    </ul>
+    <p>Self-hosted deployments can disable analytics entirely by leaving the provider env var blank.</p>
+
+    <h2>5. Error reporting</h2>
+    <p>
+      When the operator has configured Sentry (<code>VITE_SENTRY_DSN</code>), runtime errors may
+      be reported for debugging. Error messages are <strong>sanitized</strong> — stripped of HTML,
+      control characters, and any PII-shaped strings — before leaving the browser.
+    </p>
+
+    <h2>6. Cookies</h2>
+    <p>
+      The site itself uses <strong>no cookies</strong>. localStorage is used for the purposes
+      described in Section 2 and is not shared cross-site.
+    </p>
+
+    <h2>7. Children</h2>
+    <p>
+      PredictFlow is not intended for children under 18 (or the legal age of majority in your
+      jurisdiction, if higher). We do not knowingly collect any data from children.
+    </p>
+
+    <h2>8. Your rights</h2>
+    <p>
+      Because we hold no server-side personal data about you, most data-subject rights (access,
+      deletion, portability) resolve to clearing your browser's site data. For data held by DFlow,
+      Solana RPC providers, or Proof, contact those providers directly.
+    </p>
+
+    <h2>9. Changes</h2>
+    <p>
+      We may update this policy; the "Last updated" date reflects the most recent change. Material
+      changes will be announced in the app.
+    </p>
+
+    <h2>10. Contact</h2>
+    <p>
+      Questions about privacy: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,14 @@
+/* TEAM */
+Project: PredictFlow
+Site: https://predictflow.org
+Application: https://app.predictflow.org
+
+/* TECHNOLOGY */
+Frontend:         React · Vite · Tailwind
+Marketing site:   Astro · Tailwind (SSG, zero JS runtime)
+Blockchain:       Solana
+Order routing:    DFlow
+Hosting:          Cloudflare Pages
+
+/* THANKS */
+DFlow team · Solana Foundation · Phantom · Solflare · Backpack

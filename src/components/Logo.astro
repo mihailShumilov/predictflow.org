@@ -1,0 +1,25 @@
+---
+type Props = { class?: string; size?: number }
+const { class: className = '', size = 32 } = Astro.props as Props
+---
+<span class={`inline-flex items-center gap-2.5 ${className}`}>
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 64 64"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    class="drop-shadow-[0_0_12px_rgba(59,130,246,0.35)]"
+  >
+    <defs>
+      <linearGradient id="pf-logo-g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3b82f6" />
+        <stop offset="100%" stop-color="#06b6d4" />
+      </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="14" fill="url(#pf-logo-g)" />
+    <path d="M14 42 L24 30 L32 36 L42 20 L52 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="52" cy="26" r="3.5" fill="#fff" />
+  </svg>
+  <span class="font-sans text-lg font-semibold tracking-tight text-white">PredictFlow</span>
+</span>

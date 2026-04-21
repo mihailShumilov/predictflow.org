@@ -1,0 +1,184 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import CTA from '~/components/CTA.astro'
+import Icon from '~/components/Icon.astro'
+
+const gates = [
+  {
+    n: 1,
+    title: 'Payload size limit',
+    body:
+      'Any DFlow /order response larger than twice the Solana max transaction size is rejected outright. Protects against a malicious upstream trying to push an oversized binary.',
+  },
+  {
+    n: 2,
+    title: 'Decode with @solana/web3.js',
+    body:
+      'The transaction is parsed into its VersionedTransaction form before any other check runs. Malformed payloads fail here and never reach the signing prompt.',
+  },
+  {
+    n: 3,
+    title: 'Program whitelist assertion',
+    body:
+      'Every instruction target is checked against a strict allowlist: System, SPL Token, Associated Token Account, ComputeBudget, Memo, and the DFlow router program (configured via VITE_DFLOW_ALLOWED_PROGRAMS). Anything else — rejected.',
+  },
+  {
+    n: 4,
+    title: 'RPC preflight simulation',
+    body:
+      'The final gate runs simulateTransaction against your configured Solana RPC (with sigVerify disabled and recent blockhash replaced). A server-side attempt to drain a wallet fails here and never reaches the wallet prompt.',
+  },
+]
+
+const csp = `default-src 'self';
+base-uri 'self';
+object-src 'none';
+frame-ancestors 'self';
+form-action 'self';
+img-src 'self' data: https://phantom.app https://solflare.com https://backpack.app;
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+font-src 'self' data: https://fonts.gstatic.com;
+script-src 'self';
+connect-src 'self'
+  https://*.dflow.net
+  wss://*.dflow.net
+  https://*.solana.com
+  https://*.helius-rpc.com
+  https://*.quiknode.pro
+  https://*.triton.one;
+manifest-src 'self';
+worker-src 'self' blob:;
+upgrade-insecure-requests;`
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'PredictFlow security model',
+  description:
+    'The four-gate transaction-signing pipeline, CSP allowlist, privacy model, and the safety flags PredictFlow ships with off-by-default in production.',
+  author: { '@type': 'Organization', name: 'PredictFlow' },
+}
+---
+
+<BaseLayout
+  title="Security"
+  description="How PredictFlow protects user funds: the four-gate signing pipeline, strict CSP allowlist, non-custodial wallet integration, privacy model, and the safety flags that ship off-by-default in production."
+  jsonLd={jsonLd}
+>
+  <section class="container-narrow pt-16 md:pt-24">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">Security</p>
+    <h1 class="mt-3 font-sans text-4xl font-bold text-white md:text-5xl">
+      Designed to fail closed on every boundary.
+    </h1>
+    <p class="mt-5 text-lg text-terminal-muted">
+      PredictFlow is non-custodial — your key never leaves your wallet extension. But non-custodial
+      alone is not safe. A compromised upstream or a malformed quote response could still slip a
+      malicious transaction into your signing prompt. These defenses exist because prediction
+      markets move real money and the threat model deserves it.
+    </p>
+  </section>
+
+  <section class="container-narrow mt-14">
+    <h2 class="font-sans text-2xl font-semibold text-white">The four-gate signing pipeline</h2>
+    <p class="mt-2 text-terminal-muted">
+      Before your wallet opens its signing UI, every transaction passes through these gates in
+      order. Any failure blocks the prompt and surfaces an explicit error.
+    </p>
+
+    <div class="mt-6 space-y-4">
+      {gates.map((g) => (
+        <div class="card">
+          <div class="flex items-start gap-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-terminal-accent/50 bg-terminal-accent/10 font-mono text-sm text-terminal-accent">{g.n}</span>
+            <div>
+              <h3 class="font-sans text-lg font-semibold text-white">{g.title}</h3>
+              <p class="mt-1.5 text-sm text-terminal-muted leading-relaxed">{g.body}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-narrow mt-16">
+    <h2 class="font-sans text-2xl font-semibold text-white">Content-Security-Policy</h2>
+    <p class="mt-2 text-terminal-muted">
+      The application ships a strict CSP that enumerates every origin it's allowed to reach. Any
+      script or fetch to an unlisted host is blocked by the browser, regardless of what the app
+      code tries to do.
+    </p>
+    <div class="mt-6 card font-mono text-xs overflow-x-auto">
+      <pre class="leading-relaxed text-terminal-text/90"><code>{csp}</code></pre>
+    </div>
+  </section>
+
+  <section class="container-narrow mt-16">
+    <h2 class="font-sans text-2xl font-semibold text-white">Defense in depth</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="card">
+        <div class="flex items-center gap-2 text-terminal-cyan"><Icon name="lock" size={16} /><span class="font-mono text-xs">Wallet isolation</span></div>
+        <p class="mt-2 text-sm text-terminal-text/90">
+          Only browser-injected providers are supported (Phantom, Solflare, Backpack). No WalletConnect
+          bridge, no remote signing — every signature happens in the wallet extension you installed.
+        </p>
+      </div>
+      <div class="card">
+        <div class="flex items-center gap-2 text-terminal-cyan"><Icon name="shield" size={16} /><span class="font-mono text-xs">Idempotency &amp; locks</span></div>
+        <p class="mt-2 text-sm text-terminal-text/90">
+          Every submit carries an X-Idempotency-Key header. A module-level submission lock prevents
+          double-signing across component remounts or rapid double-clicks.
+        </p>
+      </div>
+      <div class="card">
+        <div class="flex items-center gap-2 text-terminal-cyan"><Icon name="eye" size={16} /><span class="font-mono text-xs">Privacy</span></div>
+        <p class="mt-2 text-sm text-terminal-text/90">
+          Wallet pubkeys are SHA-256-hashed before any analytics event. Error messages are
+          stripped of HTML and control characters before reaching Sentry.
+        </p>
+      </div>
+      <div class="card">
+        <div class="flex items-center gap-2 text-terminal-cyan"><Icon name="signal" size={16} /><span class="font-mono text-xs">Safety flags off by default</span></div>
+        <p class="mt-2 text-sm text-terminal-text/90">
+          <code class="font-mono text-xs">VITE_ALLOW_SYNTHESIZED_MINTS</code> and
+          <code class="font-mono text-xs">VITE_ALLOW_SIMULATED_FILLS</code> default to false in
+          production. Real-money deployments can never accidentally fake a fill.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-narrow mt-16">
+    <h2 class="font-sans text-2xl font-semibold text-white">What PredictFlow doesn't do</h2>
+    <ul class="mt-4 space-y-3 text-sm">
+      {[
+        'Take custody of funds, ever.',
+        'Store private keys or seed phrases.',
+        'Sign transactions on your behalf.',
+        'Expose key material to analytics, Sentry, or any third-party service.',
+        'Use remote signing, hardware bridges, or multi-party computation.',
+        'Maintain a shared orderbook or ledger — everything you own is on-chain.',
+      ].map((item) => (
+        <li class="flex items-start gap-3">
+          <Icon name="check" size={14} class="mt-1 shrink-0 text-terminal-green" />
+          <span class="text-terminal-text">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-narrow mt-16 card">
+    <div class="flex items-start gap-4">
+      <Icon name="lock" class="mt-1 text-terminal-green" />
+      <div>
+        <h2 class="font-sans text-xl font-semibold text-white">Responsible disclosure</h2>
+        <p class="mt-2 text-sm text-terminal-muted leading-relaxed">
+          Found a vulnerability in the client, the Pages Function proxy, or the deploy tooling?
+          Email <a href="mailto:security@predictflow.org" class="text-terminal-cyan underline underline-offset-4">security@predictflow.org</a>
+          with reproduction steps. We'll respond within 72 hours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Security audited? No — but it's open source." subtitle="Every line of the transaction pipeline is in the repo. Audit it yourself, or invite the researcher of your choice." />
+</BaseLayout>

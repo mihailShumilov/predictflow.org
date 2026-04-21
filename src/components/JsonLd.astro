@@ -1,0 +1,6 @@
+---
+type Props = { data: Record<string, unknown> | Record<string, unknown>[] }
+const { data } = Astro.props as Props
+const json = JSON.stringify(data)
+---
+<script type="application/ld+json" is:inline set:html={json} />

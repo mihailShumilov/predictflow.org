@@ -1,0 +1,53 @@
+# PredictFlow
+
+> PredictFlow is a non-custodial trading terminal for prediction markets on Solana. It routes orders through DFlow and adds conditional order types — limit, stop-loss, take-profit, and DCA — that aren't natively available on most prediction-market venues. The application is an open-source static SPA; there is no backend custody layer.
+
+## Core facts
+
+- Category: non-custodial prediction-market trading terminal
+- Blockchain: Solana
+- Order routing: DFlow (quote + order API)
+- Wallets supported: Phantom, Solflare, Backpack (browser-injected only; no WalletConnect)
+- Order types: market, limit, stop-loss, take-profit, DCA
+- Settlement time: ~400ms on Solana
+- Custody model: non-custodial — user signs every transaction in their own wallet
+- License: open source
+- Hosting model: static SPA; deployable to Cloudflare Pages, Vercel, Netlify, or any static host
+- Primary domain: https://predictflow.org (marketing)
+- Application domain: https://app.predictflow.org (the trading terminal)
+
+## How it works (short version)
+
+A user browses markets sourced from DFlow, picks a market, selects an order type, and submits. PredictFlow requests a pre-built Solana transaction from DFlow's /order endpoint, then runs four safety gates before showing a signing prompt: (1) payload size validation, (2) decode with @solana/web3.js, (3) program-whitelist assertion (System, SPL Token, ATA, ComputeBudget, Memo, DFlow router only), (4) simulateTransaction preflight on the user's configured Solana RPC. Only if all four gates pass does the wallet extension open its signing UI. The signed transaction broadcasts to Solana mainnet.
+
+Conditional orders (limit, stop-loss, take-profit) and DCA strategies run in a client-side monitor. Every 5 seconds the monitor walks pending orders, compares against the latest live price (DFlow WebSocket preferred, REST fallback), and fires the same signing pipeline when a trigger is met. Because execution is client-side, conditional orders only run while the browser tab is open; this limitation is surfaced in the UI as a persistent banner.
+
+## Pages
+
+- [Home](https://predictflow.org/): overview of the product and feature highlights
+- [Features](https://predictflow.org/features): every feature documented in depth
+- [How it works](https://predictflow.org/how-it-works): the six-step pipeline from click to settlement
+- [Security](https://predictflow.org/security): four-gate signing pipeline, CSP, privacy model
+- [FAQ](https://predictflow.org/faq): common questions with short answers
+- [Terms of Service](https://predictflow.org/terms): acceptance, eligibility, non-custodial notice
+- [Privacy Policy](https://predictflow.org/privacy): data collection, localStorage usage, third-party transmissions
+- [Risk Disclosure](https://predictflow.org/risk): market, liquidity, technical, counterparty, regulatory, smart-contract risks
+
+## Security model summary
+
+- Non-custodial: PredictFlow never reads or stores private keys or seed phrases.
+- Four-gate signing pipeline: payload size → decode → program whitelist → RPC simulate.
+- Strict Content-Security-Policy: connect-src allowlist limits browser requests to DFlow, Solana, and wallet-icon origins only.
+- Safety flags (VITE_ALLOW_SYNTHESIZED_MINTS, VITE_ALLOW_SIMULATED_FILLS) default to false in production.
+- Wallet public keys are SHA-256-hashed before any analytics event.
+
+## Not supported (yet)
+
+- Server-side execution of conditional orders while the user is offline.
+- WalletConnect / mobile wallet bridge (beyond Phantom/Solflare deep-links).
+- Hardware-wallet-only signing flows (Ledger direct).
+
+## Contact
+
+- Support email: support@predictflow.org
+- Security disclosure: security@predictflow.org

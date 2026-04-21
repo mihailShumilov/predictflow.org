@@ -1,0 +1,9 @@
+---
+type Props = { value: string; label: string; accent?: 'cyan' | 'green' | 'blue' }
+const { value, label, accent = 'cyan' } = Astro.props as Props
+const accentClass = accent === 'green' ? 'text-terminal-green' : accent === 'blue' ? 'text-terminal-accent' : 'text-terminal-cyan'
+---
+<div class="card text-center">
+  <div class={`font-mono text-4xl font-semibold ${accentClass}`}>{value}</div>
+  <div class="mt-2 text-sm text-terminal-muted">{label}</div>
+</div>

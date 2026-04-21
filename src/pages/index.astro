@@ -1,0 +1,170 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import Hero from '~/components/Hero.astro'
+import FeatureCard from '~/components/FeatureCard.astro'
+import CTA from '~/components/CTA.astro'
+import Stat from '~/components/Stat.astro'
+import Icon from '~/components/Icon.astro'
+import { FEATURES } from '~/data/features'
+import { SITE } from '~/data/site'
+
+const headlineFeatures = FEATURES.filter((f) =>
+  ['market-orders', 'limit-orders', 'stop-loss', 'take-profit', 'dca', 'security'].includes(f.slug),
+)
+
+const softwareLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE.name,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web',
+  description: SITE.description,
+  url: SITE.url,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: undefined,
+  featureList: FEATURES.map((f) => f.title).join(', '),
+}
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  jsonLd={softwareLd}
+>
+  <Hero />
+
+  <section class="container-wide mt-8 md:mt-16">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">What it is</p>
+      <h2 class="mt-3 font-sans text-3xl font-bold text-white md:text-4xl">
+        A trading terminal that actually treats prediction markets like markets.
+      </h2>
+      <p class="mt-4 text-terminal-muted">
+        Most prediction-market venues ship only market orders. PredictFlow layers on the order types
+        professional traders rely on — entirely client-side, entirely non-custodial — and routes
+        fills through DFlow so you interact with real on-chain liquidity.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {headlineFeatures.map((feature) => <FeatureCard feature={feature} compact />)}
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="/features" class="btn-ghost">
+        See all features
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+  </section>
+
+  <section class="container-wide mt-24">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Stat value="5" label="Order types — market, limit, stop-loss, take-profit, DCA" accent="cyan" />
+      <Stat value="~400ms" label="Solana settlement, sub-cent fees" accent="blue" />
+      <Stat value="4×" label="Safety gates before any wallet prompt" accent="green" />
+      <Stat value="0" label="Protocol fees — you pay network + DFlow spread only" accent="cyan" />
+    </div>
+  </section>
+
+  <section class="container-wide mt-24">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">How it works</p>
+        <h2 class="mt-3 font-sans text-3xl font-bold text-white md:text-4xl">
+          Your wallet, your rules. Every trade.
+        </h2>
+        <p class="mt-4 text-terminal-muted">
+          PredictFlow runs entirely in your browser. There is no backend server relaying trades, no
+          custody of funds, no hidden order book. Every signed transaction goes through four
+          independent safety gates before your wallet ever sees a prompt.
+        </p>
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-terminal-accent/20 text-xs font-mono text-terminal-accent">1</span>
+            <div>
+              <strong class="text-white">Quote</strong>
+              <p class="text-terminal-muted">DFlow responds with a pre-built Solana transaction for the swap.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-terminal-accent/20 text-xs font-mono text-terminal-accent">2</span>
+            <div>
+              <strong class="text-white">Decode &amp; whitelist</strong>
+              <p class="text-terminal-muted">Every instruction is parsed and checked against a strict program allowlist.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-terminal-accent/20 text-xs font-mono text-terminal-accent">3</span>
+            <div>
+              <strong class="text-white">Simulate</strong>
+              <p class="text-terminal-muted">Local RPC preflight catches any on-chain failure before you see a signing prompt.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-terminal-accent/20 text-xs font-mono text-terminal-accent">4</span>
+            <div>
+              <strong class="text-white">Sign &amp; settle</strong>
+              <p class="text-terminal-muted">Your wallet signs. Transaction lands on Solana in ~400ms.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="mt-8">
+          <a href="/how-it-works" class="btn-ghost">
+            Read the full pipeline
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+      </div>
+
+      <aside class="card font-mono text-sm">
+        <div class="flex items-center gap-2 border-b border-terminal-border pb-3 text-xs text-terminal-muted">
+          <span class="h-2 w-2 rounded-full bg-terminal-green animate-pulse"></span>
+          trade pipeline — live
+        </div>
+        <pre class="mt-4 overflow-x-auto text-[12px] leading-relaxed text-terminal-text/90"><code>{`$ predictflow submit --market btc-above-120k --side yes
+> POST https://api.dflow.net/quote   200 OK (142ms)
+> decode tx                           ok — 4 instructions
+> assert allowed programs             ok — System, Token, ATA, DFlow router
+> simulate on Solana RPC              ok — 2 accounts written
+> wallet.signAndSendTransaction()     ok — sig 3F9a...
+> position persisted                  ok — localStorage
+✓ filled 50.00 USDC → 79.8 YES @ 62¢
+`}</code></pre>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container-wide mt-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">Built for operators</p>
+      <h2 class="mt-3 font-sans text-3xl font-bold text-white md:text-4xl">
+        Open source. Self-hostable. No lock-in.
+      </h2>
+      <p class="mt-4 text-terminal-muted">
+        Clone the repo, set your DFlow upstream, run <code class="rounded bg-terminal-highlight px-1.5 py-0.5 font-mono text-sm text-terminal-cyan">npm run build</code>,
+        and drop the output on Cloudflare Pages, Vercel, Netlify, or any static host. Ships with deploy configs for all four.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="card">
+        <Icon name="code" class="text-terminal-cyan" />
+        <h3 class="mt-4 font-sans text-lg font-semibold text-white">Static SPA</h3>
+        <p class="mt-2 text-sm text-terminal-muted">React + Vite. No backend to operate. All state lives in the browser — orders, positions, DCA strategies.</p>
+      </div>
+      <div class="card">
+        <Icon name="lock" class="text-terminal-green" />
+        <h3 class="mt-4 font-sans text-lg font-semibold text-white">Locked-down CSP</h3>
+        <p class="mt-2 text-sm text-terminal-muted">Strict <code class="font-mono text-xs">connect-src</code> allowlist. Only DFlow, Solana RPC, and wallet icons can make network calls.</p>
+      </div>
+      <div class="card">
+        <Icon name="bolt" class="text-terminal-accent" />
+        <h3 class="mt-4 font-sans text-lg font-semibold text-white">Edge-ready</h3>
+        <p class="mt-2 text-sm text-terminal-muted">Cloudflare Pages Functions proxy DFlow from the edge. Sub-100ms cold start globally.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

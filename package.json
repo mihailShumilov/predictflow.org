@@ -1,0 +1,25 @@
+{
+  "name": "predictflow-marketing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Marketing website for PredictFlow — a conditional trading terminal for prediction markets on Solana.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^4.16.18",
+    "@astrojs/tailwind": "^5.1.4",
+    "@astrojs/sitemap": "3.2.1",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2"
+  }
+}

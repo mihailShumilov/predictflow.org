@@ -1,0 +1,94 @@
+---
+import '~/styles/global.css'
+import SEO from '~/components/SEO.astro'
+import JsonLd from '~/components/JsonLd.astro'
+import Nav from '~/components/Nav.astro'
+import Footer from '~/components/Footer.astro'
+import { SITE } from '~/data/site'
+
+type Props = {
+  title: string
+  description?: string
+  canonical?: string
+  image?: string
+  ogType?: 'website' | 'article'
+  noIndex?: boolean
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
+  hideChrome?: boolean
+}
+
+const {
+  title,
+  description,
+  canonical,
+  image,
+  ogType,
+  noIndex,
+  jsonLd,
+  hideChrome = false,
+} = Astro.props as Props
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/favicon.svg`,
+  sameAs: [SITE.appRepoUrl],
+}
+
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: 'en',
+}
+---
+
+<!doctype html>
+<html lang="en" class="bg-terminal-bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080c16" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="generator" content={Astro.generator} />
+
+    <SEO title={title} description={description} canonical={canonical} image={image} ogType={ogType} noIndex={noIndex} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/favicon.svg" color="#3b82f6" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <JsonLd data={orgLd} />
+    <JsonLd data={siteLd} />
+    {jsonLd && <JsonLd data={jsonLd} />}
+  </head>
+  <body class="font-sans">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-terminal-accent focus:px-3 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    {!hideChrome && <Nav />}
+
+    <main id="main" class="animate-fade-up">
+      <slot />
+    </main>
+
+    {!hideChrome && <Footer />}
+  </body>
+</html>

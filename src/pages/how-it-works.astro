@@ -1,0 +1,154 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import CTA from '~/components/CTA.astro'
+import Icon from '~/components/Icon.astro'
+
+const steps = [
+  {
+    n: 1,
+    title: 'Connect a Solana wallet',
+    body:
+      'PredictFlow detects Phantom, Solflare, or Backpack from the browser. No wallet-adapter dependency, no WalletConnect handshake. Your public key is mirrored to localStorage for reconnect on reload — never the key material.',
+  },
+  {
+    n: 2,
+    title: 'Browse markets',
+    body:
+      'The catalog comes from DFlow\'s REST API, proxied through a Cloudflare Pages Function (or your host of choice) to keep the origin same-site and CSP strict. Filter by category — Sports, Politics, Crypto, Economics — or search by keyword.',
+  },
+  {
+    n: 3,
+    title: 'Place an order',
+    body:
+      'Pick a side and an order type. Market fires immediately. Limit / stop-loss / take-profit / DCA arm a client-side monitor that polls the live price feed every 5 seconds and triggers when your condition is met.',
+  },
+  {
+    n: 4,
+    title: 'The signing pipeline',
+    body:
+      'Before your wallet ever sees a prompt: DFlow responds with a pre-built Solana transaction. PredictFlow validates its size, decodes every instruction with @solana/web3.js, asserts every target program against a strict whitelist, and simulates the transaction against your RPC. Any failure blocks the signing prompt.',
+  },
+  {
+    n: 5,
+    title: 'Your wallet signs',
+    body:
+      'Only then — with a verified, preflighted transaction — does your wallet open the signing prompt. You see the human-readable outcome the wallet displays, with no surprises underneath.',
+  },
+  {
+    n: 6,
+    title: 'Settlement',
+    body:
+      'The signed transaction broadcasts to Solana mainnet. Typical confirmation time is ~400ms. Your fill is persisted locally and immediately visible in the Portfolio tab, with live mark-to-market P&L against the latest DFlow price.',
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to trade on PredictFlow',
+  description: 'Six-step walkthrough of placing a conditional trade on PredictFlow.',
+  step: steps.map((s) => ({
+    '@type': 'HowToStep',
+    position: s.n,
+    name: s.title,
+    text: s.body,
+  })),
+}
+---
+
+<BaseLayout
+  title="How it works"
+  description="Walk through how PredictFlow goes from a market click to an on-chain settlement on Solana — the six-step signing pipeline, wallet integration, and conditional-order monitor."
+  jsonLd={jsonLd}
+>
+  <section class="container-narrow pt-16 md:pt-24">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-cyan">How it works</p>
+    <h1 class="mt-3 font-sans text-4xl font-bold text-white md:text-5xl">From market click to on-chain fill, six deterministic steps.</h1>
+    <p class="mt-5 text-lg text-terminal-muted">
+      Every trade you place on PredictFlow follows the same pipeline. Nothing is custom per
+      wallet or per market. Here's exactly what happens between "Buy YES" and "fill confirmed".
+    </p>
+  </section>
+
+  <section class="container-narrow mt-16">
+    <ol class="relative space-y-8 border-l border-terminal-border pl-8">
+      {steps.map((s) => (
+        <li class="relative">
+          <span class="absolute -left-[2.1rem] top-0 flex h-8 w-8 items-center justify-center rounded-full border border-terminal-border bg-terminal-bg font-mono text-sm text-terminal-cyan">
+            {s.n}
+          </span>
+          <h2 class="font-sans text-xl font-semibold text-white">{s.title}</h2>
+          <p class="mt-2 text-terminal-muted leading-relaxed">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container-narrow mt-20">
+    <h2 class="font-sans text-2xl font-semibold text-white">Under the hood</h2>
+
+    <div class="mt-6 card font-mono text-sm overflow-x-auto">
+      <pre class="text-[12px] leading-relaxed text-terminal-text/90"><code>{`// Every trade executes this pipeline:
+
+const txPayload      = await fetch(DFLOW_ORDER_URL, { headers: { 'X-Idempotency-Key': nonce } })
+validateTxPayload(txPayload)                 // reject > 2× MAX_TX_SIZE
+const tx             = decodeDflowTransaction(txPayload)
+assertAllowedPrograms(tx)                    // System / SPL / ATA / ComputeBudget / Memo / DFlow router
+await preflightTransaction(tx, rpcEndpoints) // simulate — fails closed on RPC error
+
+const sig = await wallet.signAndSendTransaction(tx)
+appendPosition({ market, side, amount, sig, price })
+`}</code></pre>
+    </div>
+
+    <p class="mt-4 text-sm text-terminal-muted">
+      Source: <code class="font-mono text-terminal-cyan">useTradeSubmit.js</code> ·
+      <code class="font-mono text-terminal-cyan">lib/txDecoder.js</code> ·
+      <code class="font-mono text-terminal-cyan">lib/solanaPreflight.js</code>
+    </p>
+  </section>
+
+  <section class="container-narrow mt-20">
+    <h2 class="font-sans text-2xl font-semibold text-white">Conditional-order monitor</h2>
+    <p class="mt-3 text-terminal-muted leading-relaxed">
+      Limit, stop-loss, and take-profit orders don't execute automatically on the chain — they
+      can't, because the outcome price isn't on-chain. PredictFlow runs a client-side monitor
+      that evaluates triggers locally and fires the same signing pipeline when conditions are met.
+    </p>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="card">
+        <div class="flex items-center gap-2 font-mono text-xs text-terminal-cyan">
+          <Icon name="signal" size={14} /> Live price feed
+        </div>
+        <p class="mt-2 text-sm text-terminal-text/90">
+          DFlow WebSocket subscribes to the markets you're watching. On disconnect, an exponential
+          backoff kicks in with a 10-failure circuit breaker that falls through to REST polling
+          (if <code class="font-mono text-xs">VITE_LIVE_PRICE_URL</code> is configured).
+        </p>
+      </div>
+      <div class="card">
+        <div class="flex items-center gap-2 font-mono text-xs text-terminal-cyan">
+          <Icon name="timer" size={14} /> Monitor loop
+        </div>
+        <p class="mt-2 text-sm text-terminal-text/90">
+          Every 5 seconds, the monitor walks each pending order and evaluates its trigger against
+          the latest price. If the condition matches, the order fires through the same pipeline
+          as a manual market order.
+        </p>
+      </div>
+      <div class="card md:col-span-2">
+        <div class="flex items-center gap-2 font-mono text-xs text-terminal-yellow">
+          <Icon name="eye" size={14} /> Important
+        </div>
+        <p class="mt-2 text-sm text-terminal-text/90">
+          Conditional orders only execute while the browser tab is open. A persistent banner in the
+          app reminds you whenever pending conditional orders or active DCA strategies exist.
+          Server-side scheduled execution is on the roadmap.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
